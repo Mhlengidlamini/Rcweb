@@ -1,0 +1,32 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <img
+        class="brand-logo"
+        src="https://www.rosebankcollege.co.za/media/ecrdo4gg/logo-colour.svg"
+        alt="Rosebank College logo"
+      />
+      <span class="logo-chip">RC</span>
+      <span>IIE RC Tutors</span>
+    </div>
+    <nav>
+      <a *ngIf="!auth.isAuthenticated()" routerLink="/login">Login</a>
+      <a *ngIf="!auth.isAuthenticated()" routerLink="/register">Register</a>
+
+      <ng-container *ngIf="auth.isAuthenticated()">
+        <a *ngIf="auth.isAdmin()" routerLink="/admin-portal">Admin Portal</a>
+        <a *ngIf="!auth.isAdmin()" routerLink="/student-portal">Student Portal</a>
+        <a routerLink="/ai">AI Assistant</a>
+        <a routerLink="/tutors">Tutors</a>
+        <a routerLink="/events">Events</a>
+        <a routerLink="/profile">Profile</a>
+        <a *ngIf="auth.isAdmin()" routerLink="/admin">Admin Users</a>
+        <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+      </ng-container>
+    </nav>
+  </header>
+
+  <main class="page">
+    <router-outlet></router-outlet>
+  </main>
+</div>

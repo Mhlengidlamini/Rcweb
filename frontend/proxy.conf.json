@@ -1,0 +1,12 @@
+{
+  "/api": {
+    "target": "https://localhost:7080",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/chathub": {
+    "target": "https://localhost:7080",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

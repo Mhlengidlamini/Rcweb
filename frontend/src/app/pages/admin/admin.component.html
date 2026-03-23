@@ -1,0 +1,17 @@
+<section class="card">
+  <h2>Admin Roles</h2>
+  <p>{{ message }}</p>
+  <ul>
+    <li *ngFor="let u of users">
+      <button type="button" (click)="loadRoles(u.id)">{{ u.email }}</button>
+    </li>
+  </ul>
+
+  <div *ngIf="selectedUserId" class="editor">
+    <label>Role</label>
+    <select [(ngModel)]="selectedRole">
+      <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+    </select>
+    <button type="button" (click)="saveRole()">Save Role</button>
+  </div>
+</section>

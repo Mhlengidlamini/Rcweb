@@ -1,0 +1,13 @@
+<section class="card">
+  <h2>Tutors by Faculty</h2>
+  <p class="message">{{ message }}</p>
+  <div *ngFor="let f of data" class="block">
+    <h3>{{ f.faculty }}</h3>
+    <div *ngFor="let m of f.modules" class="module">
+      <strong>{{ m.moduleName }}</strong>
+      <ul>
+        <li *ngFor="let t of m.tutors">{{ t.tutorName }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

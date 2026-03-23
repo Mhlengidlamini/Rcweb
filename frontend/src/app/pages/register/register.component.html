@@ -1,0 +1,22 @@
+<section class="card">
+  <h2>Create Account</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>First name</label>
+    <input type="text" formControlName="firstName" />
+
+    <label>Last name</label>
+    <input type="text" formControlName="lastName" />
+
+    <label>Email</label>
+    <input type="email" formControlName="email" />
+
+    <label>Password</label>
+    <input type="password" formControlName="password" />
+
+    <label>Confirm password</label>
+    <input type="password" formControlName="confirmPassword" />
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Creating...' : 'Register' }}</button>
+  </form>
+  <p class="message">{{ message }}</p>
+</section>

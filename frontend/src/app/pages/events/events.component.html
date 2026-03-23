@@ -1,0 +1,19 @@
+<section class="card">
+  <h2>Sessions / Events</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <input placeholder="Subject" formControlName="subject" />
+    <input type="datetime-local" formControlName="start" />
+    <input type="datetime-local" formControlName="end" />
+    <input placeholder="Description" formControlName="description" />
+    <input type="color" formControlName="themeColor" />
+    <label><input type="checkbox" formControlName="isFullDay" /> Full day</label>
+    <button type="submit">Save Event</button>
+  </form>
+  <p>{{ message }}</p>
+  <ul>
+    <li *ngFor="let e of events">
+      {{ e.subject }} ({{ e.start | date:'short' }})
+      <button type="button" (click)="remove(e.id)">Delete</button>
+    </li>
+  </ul>
+</section>
