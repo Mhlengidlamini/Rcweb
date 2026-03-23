@@ -1,0 +1,35 @@
+.portal {
+  h1 {
+    margin: 0 0 0.5rem;
+    color: #111827;
+  }
+
+  .subtitle {
+    color: #334155;
+    margin-bottom: 1rem;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: #111827;
+  background: linear-gradient(150deg, #ffffff, #fff8e2);
+  border: 1px solid #ecd28f;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 12px 25px rgba(2, 132, 199, 0.16);
+  transform: translateY(0);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(11, 31, 74, 0.22);
+}

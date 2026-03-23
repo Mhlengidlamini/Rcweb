@@ -1,0 +1,15 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row input {
+  width: auto;
+}
+
+.message {
+  margin-top: 12px;
+  color: #102a66;
+  font-weight: 500;
+}

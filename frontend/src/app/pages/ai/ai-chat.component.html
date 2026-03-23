@@ -1,0 +1,34 @@
+<section class="ai-page">
+  <header class="ai-header">
+    <h2>AI Assistant</h2>
+    <p class="ai-subtitle">Ask anything about tutoring sessions, modules, and study planning.</p>
+  </header>
+
+  <div class="chat" role="log" aria-live="polite">
+    <div *ngFor="let m of messages" class="msg" [class.user]="m.role === 'user'" [class.assistant]="m.role === 'assistant'">
+      <div class="bubble">{{ m.text }}</div>
+    </div>
+
+    <div *ngIf="loading" class="msg assistant">
+      <div class="bubble typing">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <form class="composer" [formGroup]="form" (ngSubmit)="submit()">
+    <input
+      type="text"
+      formControlName="message"
+      placeholder="Type your question..."
+      [disabled]="loading"
+    />
+    <button type="submit" [disabled]="loading || form.invalid">Send</button>
+  </form>
+  <div class="hint">
+    Try: “Create a session topic for Data Structures”, or “Explain how faculties work”.
+  </div>
+</section>
+

@@ -1,0 +1,10 @@
+<section class="card">
+  <h2>Profile</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <input placeholder="Full name" formControlName="fullName" />
+    <input placeholder="Email" formControlName="email" />
+    <input placeholder="Phone" formControlName="phone" />
+    <button type="submit">Save</button>
+  </form>
+  <p>{{ message }}</p>
+</section>
